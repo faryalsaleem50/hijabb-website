@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Auth | Supabase</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+ <link rel="stylesheet" href="login.css">   
+</head>
+<body>
+  <div class="auth-shell">
+    <div class="auth-inner">
+      <!-- LEFT HERO -->
+      <div class="hero">
+        <div class="hero-badge">
+          <span class="hero-dot"></span>
+          login-page • Live
+        </div>
+        <h1 class="hero-title">Start Your Journey Now With US.</h1>
+        <p class="hero-sub">
+          To Keep Contected with us please Enter your personal details.
+        </p>
+
+        <div class="hero-orb"></div>
+        <div class="hero-orb-2"></div>
+
+        <div class="hero-card">
+          <div>
+            <div class="hero-pill">
+              <span style="width:6px;height:6px;border-radius:999px;background:#4ade80;"></span>
+              Realtime sync
+            </div>
+          </div>
+          <div>
+            <div class="metric-label">Active users</div>
+            <div class="metric-value">1,284</div>
+          </div>
+          <div>
+            <div class="metric-label">Avg. latency</div>
+            <div class="metric-value">39 ms</div>
+          </div>
+          <div>
+            <div class="metric-label">Status</div>
+            <div class="metric-value" style="color:#4ade80;">Healthy</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT FORM -->
+      <div class="form-side">
+        <div class="tabs">
+         <button class="tab-btn active" id="tab-login" type="button">Login</button>
+<button class="tab-btn" id="tab-signup" type="button">Sign up</button>
+
+        </div>
+
+        <!-- LOGIN VIEW -->
+        <div id="login-view">
+          <h2 class="form-title">Welcome back</h2>
+          <p class="form-subtitle">Use your email and password to access your account.</p>
+
+          <form id="login-form">
+            <div class="field">
+              <div class="field-inner">
+                <div class="field-icon">@</div>
+                <input
+                  type="email"
+                  id="login-email"
+                  placeholder=" "
+                  autocomplete="email"
+                  required
+                />
+                <span class="field-label">Email</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-inner">
+                <div class="field-icon">••</div>
+                <input
+                  type="password"
+                  id="login-password"
+                  placeholder=" "
+                  autocomplete="current-password"
+                  required
+                />
+                <span class="field-label">Password</span>
+              </div>
+            </div>
+
+            <div class="row-between">
+              <label class="checkbox-row">
+                <input type="checkbox" id="remember-me" />
+                <span>Remember me</span>
+              </label>
+              <a class="link" id="forgot-password-link">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="btn-primary" id="login-btn">Login</button>
+          </form>
+
+          <div class="divider">
+            <div class="divider-line"></div>
+            <span>OR CONTINUE WITH</span>
+            <div class="divider-line"></div>
+          </div>
+
+          <div class="social-row">
+            <button class="social-btn" type="button" id="google-login">
+              <span>G</span> Google
+            </button>
+            <button class="social-btn" type="button" id="github-login">
+              <span>★</span> GitHub
+            </button>
+          </div>
+
+          <p class="helper-text">
+            New here?
+            <a class="link" id="go-to-signup">Create an account</a>
+          </p>
+
+          <div id="login-message" class="message"></div>
+        </div>
+
+        <!-- SIGNUP VIEW -->
+        <div id="signup-view" style="display:none;">
+          <h2 class="form-title">Join the workspace</h2>
+          <p class="form-subtitle">Create your account with a secure password. A verification email may be sent.</p>
+
+          <form id="signup-form">
+            <div class="field">
+              <div class="field-inner">
+                <div class="field-icon">@</div>
+                <input
+                  type="email"
+                  id="signup-email"
+                  placeholder=" "
+                  autocomplete="email"
+                  required
+                />
+                <span class="field-label">Email</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-inner">
+                <div class="field-icon">••</div>
+                <input
+                  type="password"
+                  id="signup-password"
+                  placeholder=" "
+                  minlength="6"
+                  autocomplete="new-password"
+                  required
+                />
+                <span class="field-label">Password (min 6 chars)</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="field-inner">
+                <div class="field-icon">✓</div>
+                <input
+                  type="password"
+                  id="signup-confirm"
+                  placeholder=" "
+                  minlength="6"
+                  autocomplete="new-password"
+                  required
+                />
+                <span class="field-label">Confirm password</span>
+              </div>
+            </div>
+
+            <div class="row-between" style="align-items:flex-start;">
+              <label class="checkbox-row">
+                <input type="checkbox" id="terms" required />
+                <span>I agree to the terms & privacy.</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn-primary" id="signup-btn">Create account</button>
+          </form>
+
+          <div class="divider">
+            <div class="divider-line"></div>
+            <span>OR USE SOCIAL</span>
+            <div class="divider-line"></div>
+          </div>
+
+          <div class="social-row">
+            <button class="social-btn" type="button" id="google-signup">
+              <span>G</span> Google
+            </button>
+            <button class="social-btn" type="button" id="github-signup">
+              <span>★</span> GitHub
+            </button>
+          </div>
+
+          <p class="helper-text">
+            Already have an account?
+            <a class="link" id="go-to-login">Sign in instead</a>
+          </p>
+
+          <div id="signup-message" class="message"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Admin Dashboard - Products</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #020617;
+            color: #e5e7eb;
+            padding: 20px;
+        }
+
+        .admin-shell {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .admin-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .admin-title {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .admin-sub {
+            font-size: 13px;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+
+        .admin-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 13px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #38bdf8, #22c55e);
+            color: #020617;
+            font-weight: 600;
+            box-shadow: 0 12px 30px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(15, 23, 42, 0.9);
+            color: #e5e7eb;
+            border: 1px solid rgba(148, 163, 184, 0.6);
+        }
+
+        .admin-card {
+            background: radial-gradient(circle at top left, #020617, #020617);
+            border-radius: 18px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            padding: 18px 18px 16px;
+            margin-bottom: 18px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+        }
+
+        .section-title {
+            font-size: 16px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 13px;
+            color: #cbd5f5;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            border-radius: 10px;
+            border: 1px solid rgba(55, 65, 81, 0.9);
+            background: rgba(15, 23, 42, 0.95);
+            color: #e5e7eb;
+            font-size: 13px;
+            padding: 8px 10px;
+            outline: none;
+        }
+
+        .form-group textarea {
+            min-height: 60px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.7);
+        }
+
+        .form-footer {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 4px;
+        }
+
+        .message {
+            margin-top: 8px;
+            font-size: 12px;
+            padding: 7px 9px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+        }
+
+        .message.error {
+            border-color: rgba(248, 113, 113, 0.9);
+            background: rgba(127, 29, 29, 0.65);
+            color: #fecaca;
+        }
+
+        .message.success {
+            border-color: rgba(52, 211, 153, 0.85);
+            background: rgba(6, 95, 70, 0.8);
+            color: #a7f3d0;
+        }
+
+        /* Products list */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .product-card {
+            background: radial-gradient(circle at top, #020617, #020617);
+            border-radius: 14px;
+            border: 1px solid rgba(55, 65, 81, 0.95);
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .product-image {
+            width: 100%;
+            border-radius: 10px;
+            height: 140px;
+            object-fit: cover;
+            background: #020617;
+        }
+
+        .product-name {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .product-meta {
+            font-size: 12px;
+            color: #9ca3af;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .product-actions button {
+            flex: 1;
+            border-radius: 999px;
+            border: none;
+            font-size: 11px;
+            cursor: pointer;
+            padding: 6px 8px;
+        }
+
+        .btn-edit {
+            background: rgba(56, 189, 248, 0.1);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.7);
+        }
+
+        .btn-delete {
+            background: rgba(248, 113, 113, 0.08);
+            color: #fecaca;
+            border: 1px solid rgba(248, 113, 113, 0.8);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            color: #9ca3af;
+        }
+
+        @media (max-width: 900px) {
+            form {
+                grid-template-columns: 1fr;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-shell">
+        <header class="admin-header">
+            <div>
+                <div class="admin-title">Admin Dashboard</div>
+                <p class="admin-sub">
+                    Manage products for your store. Only admin email can access this page.
+                </p>
+            </div>
+            <div class="admin-actions">
+                <div class="badge">
+                    <i class="fas fa-user-shield"></i>
+                    <span id="admin-email-label">Checking...</span>
+                </div>
+                <a href="users.html" class="btn btn-secondary" style="text-decoration:none;">
+                    <i class="fas fa-users"></i> Users
+                </a>
+                <button class="btn btn-secondary" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Add / Edit product -->
+        <section class="admin-card">
+            <h2 class="section-title">Add / Edit Product</h2>
+            <form id="product-form">
+                <input type="hidden" id="product-id" />
+
+                <div class="form-group">
+                    <label for="product-name">Product name</label>
+                    <input id="product-name" type="text" placeholder="e.g. Satin Silk Hijab" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="product-price">Price (USD)</label>
+                    <input id="product-price" type="number" step="0.01" placeholder="39" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="product-color">Color</label>
+                    <input id="product-color" type="text" placeholder="Rose, Navy, Sand..." />
+                </div>
+
+                <div class="form-group">
+                    <label for="product-image">Image URL</label>
+                    <input id="product-image" type="text" placeholder="https://..." />
+                </div>
+
+                <!-- Admin form me ye replace karo (product-image input ki jagah): -->
+<div class="form-group">
+  <label>Product Image</label>
+  <input type="file" id="product-image-file" accept="image/*" />
+  <div id="image-preview" style="margin-top:8px;">
+    <img id="preview-img" style="max-width:100px;max-height:100px;border-radius:8px;display:none;" />
+  </div>
+</div>
+
+<!-- Color picker replace karo: -->
+<div class="form-group">
+  <label>Colors (select multiple)</label>
+  <div id="color-picker" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-top:6px;">
+    <label><input type="checkbox" value="Rose" /> <div style="width:24px;height:24px;background:#e8b4b8;border-radius:50%;"></div></label>
+    <label><input type="checkbox" value="Navy" /> <div style="width:24px;height:24px;background:#1e3a8a;border-radius:50%;"></div></label>
+    <label><input type="checkbox" value="Sand" /> <div style="width:24px;height:24px;background:#f5f5dc;border-radius:50%;"></div></label>
+    <label><input type="checkbox" value="Black" /> <div style="width:24px;height:24px;background:#000;border-radius:50%;"></div></label>
+    <label><input type="checkbox" value="White" /> <div style="width:24px;height:24px;background:#fff;border:1px solid #ccc;border-radius:50%;"></div></label>
+    <label><input type="checkbox" value="Gold" /> <div style="width:24px;height:24px;background:#daa520;border-radius:50%;"></div></label>
+    <label><input type="checkbox" value="Green" /> <div style="width:24px;height:24px;background:#228b22;border-radius:50%;"></div></label>
+    <label><input type="checkbox" value="Pink" /> <div style="width:24px;height:24px;background:#ffc0cb;border-radius:50%;"></div></label>
+    <label><input type="checkbox" value="Blue" /> <div style="width:24px;height:24px;background:#4169e1;border-radius:50%;"></div></label>
+    <label><input type="checkbox" value="Purple" /> <div style="width:24px;height:24px;background:#9370db;border-radius:50%;"></div></label>
+    <label><input type="checkbox" value="Grey" /> <div style="width:24px;height:24px;background:#808080;border-radius:50%;"></div></label>
+    <label><input type="checkbox" value="Beige" /> <div style="width:24px;height:24px;background:#f5f5dc;border-radius:50%;"></div></label>
+  </div>
+  <div id="selected-colors" style="margin-top:8px;font-size:12px;color:#9ca3af;"></div>
+</div>
+
+
+
+
+
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label for="product-desc">Description</label>
+                    <textarea id="product-desc" placeholder="Short description..."></textarea>
+                </div>
+
+                <div class="form-footer">
+                    <button type="submit" class="btn btn-primary" id="save-btn">
+                        <i class="fas fa-save"></i>
+                        <span id="save-btn-label">Save product</span>
+                    </button>
+                </div>
+            </form>
+            <div id="form-message" class="message" style="display:none;"></div>
+        </section>
+
+        <!-- Products list -->
+        <section class="admin-card">
+            <h2 class="section-title">All Products</h2>
+            <div id="products-message" class="message" style="display:none;"></div>
+            <div id="products-grid" class="products-grid"></div>
+        </section>
+    </div>
+
+
+
+
+
+
+   <!-- Supabase JS -->
+ <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const SUPABASE_URL = "https://hrirvzyfiepivaxwhsvx.supabase.co";
+    const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhyaXJ2enlmaWVwaXZheHdoc3Z4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjAyMTk0NTcsImV4cCI6MjA3NTc5NTQ1N30.scSsSbQVXujst-yo0i-2X50i0HFThBL04kZY9GHdBbM";
+    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const ADMIN_EMAIL = "faryalsaleem123@gmail.com";
+
+    // Elements
+    const adminEmailLabel = document.getElementById('admin-email-label');
+    const logoutBtn = document.getElementById('logout-btn');
+    const productsGrid = document.getElementById('products-grid');
+    const productsMsg = document.getElementById('products-message');
+    const formMsg = document.getElementById('form-message');
+    const saveBtn = document.getElementById('save-btn');
+    const saveBtnLabel = document.getElementById('save-btn-label');
+    const productForm = document.getElementById('product-form');
+    const fieldId = document.getElementById('product-id');
+    const fieldName = document.getElementById('product-name');
+    const fieldPrice = document.getElementById('product-price');
+    const fieldDesc = document.getElementById('product-desc');
+    const imageFileInput = document.getElementById('product-image-file');
+    const previewImg = document.getElementById('preview-img');
+    const colorInputs = document.querySelectorAll('#color-picker input[type="checkbox"]');
+    const selectedColorsDiv = document.getElementById('selected-colors');
+
+    function showMessage(el, type, text) {
+        el.textContent = text;
+        el.className = 'message ' + type;
+        el.style.display = 'block';
+        setTimeout(() => el.style.display = 'none', 4000);
+    }
+    function clearMessage(el) { el.style.display = 'none'; }
+
+    // Auth check
+    const { data: sessionData } = await supabaseClient.auth.getSession();
+    const user = sessionData?.session?.user;
+    if (!user || user.email !== ADMIN_EMAIL) {
+        adminEmailLabel.textContent = 'Not authorized - redirecting...';
+        setTimeout(() => window.location.href = 'login.html', 1500);
+        return;
+    }
+    adminEmailLabel.textContent = user.email;
+
+    logoutBtn.addEventListener('click', async () => {
+        await supabaseClient.auth.signOut();
+        window.location.href = 'login.html';
+    });
+
+    // Color picker
+    colorInputs.forEach(input => input.addEventListener('change', updateColors));
+    function updateColors() {
+        const selected = Array.from(colorInputs).filter(cb => cb.checked).map(cb => cb.value).join(', ');
+        selectedColorsDiv.textContent = selected || 'No colors selected';
+    }
+
+    // ✅ FIXED IMAGE PREVIEW - Edit me bhi show karega
+    imageFileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                previewImg.src = e.target.result;
+                previewImg.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // Load products
+    async function loadProducts() {
+        clearMessage(productsMsg);
+        productsGrid.innerHTML = '<div style="grid-column:1/-1;font-size:13px;color:#9ca3af;">Loading...</div>';
+        
+        const { data, error } = await supabaseClient
+            .from('adminproduct')
+            .select('*')
+            .order('created_at', { ascending: false });
+            
+        if (error) {
+            showMessage(productsMsg, 'error', error.message);
+            return;
+        }
+        
+        if (!data?.length) {
+            productsGrid.innerHTML = '<div style="grid-column:1/-1;font-size:13px;color:#9ca3af;">No products found</div>';
+            return;
+        }
+
+        // ✅ IMAGE URLS CORRECTLY GENERATED
+        const productsWithImages = data.map(prod => {
+            if (prod.image_path) {
+                prod.image_url = supabaseClient.storage
+                    .from('product_images')
+                    .getPublicUrl(prod.image_path).data.publicUrl;
+            } else {
+                prod.image_url = 'https://via.placeholder.com/400x300?text=No+Image';
+            }
+            return prod;
+        });
+
+        productsGrid.innerHTML = '';
+        productsWithImages.forEach((prod) => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.dataset.id = prod.id;
+            card.innerHTML = `
+                <img class="product-image" src="${prod.image_url}" alt="${prod.name}" 
+                     onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
+                <div class="product-name">${prod.name}</div>
+                <div class="product-meta">
+                    <span>$${Number(prod.price || 0).toFixed(2)}</span>
+                    <span>${prod.colors || ''}</span>
+                </div>
+                <div class="product-meta" style="margin-top:4px;">
+                    <span style="font-size:11px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                        ${prod.description || ''}
+                    </span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn-edit" onclick="editProduct('${prod.id}')">Edit</button>
+                    <button class="btn-delete" onclick="deleteProduct('${prod.id}')">Delete</button>
+                </div>
+            `;
+            productsGrid.appendChild(card);
+        });
+    }
+
+    // ✅ FIXED EDIT FUNCTION - IMAGE SHOW KAREGA
+    window.editProduct = async (id) => {
+        const { data } = await supabaseClient.from('adminproduct').select('*').eq('id', id).single();
+        if (!data) return alert('Product not found');
+
+        // Fill form
+        fieldId.value = data.id;
+        fieldName.value = data.name || '';
+        fieldPrice.value = data.price || '';
+        fieldDesc.value = data.description || '';
+
+        // Colors
+        colorInputs.forEach(cb => cb.checked = false);
+        if (data.colors) {
+            data.colors.split(', ').forEach(color => {
+                const cb = Array.from(colorInputs).find(input => input.value === color);
+                if (cb) cb.checked = true;
+            });
+        }
+        updateColors();
+
+        // ✅ SHOW CURRENT IMAGE IN PREVIEW
+        if (data.image_path) {
+            const imgUrl = supabaseClient.storage
+                .from('product_images')
+                .getPublicUrl(data.image_path).data.publicUrl;
+            previewImg.src = imgUrl;
+            previewImg.style.display = 'block';
+        } else {
+            previewImg.style.display = 'none';
+        }
+
+        imageFileInput.value = ''; // Clear file input
+        saveBtnLabel.textContent = 'Update product';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    // ✅ FIXED DELETE
+    window.deleteProduct = async (id) => {
+        if (!confirm('Delete this product?')) return;
+        const { error } = await supabaseClient.from('adminproduct').delete().eq('id', id);
+        if (!error) loadProducts();
+    };
+
+    // ✅ MAIN FIX - IMAGE UPLOAD FOR BOTH ADD & EDIT
+    productForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearMessage(formMsg);
+        
+        const name = fieldName.value.trim();
+        const price = Number(fieldPrice.value);
+        const colors = Array.from(colorInputs).filter(cb => cb.checked).map(cb => cb.value).join(', ');
+        const description = fieldDesc.value.trim();
+        const id = fieldId.value || null;
+
+        if (!name || isNaN(price)) {
+            showMessage(formMsg, 'error', 'Name and valid price required');
+            return;
+        }
+
+        saveBtn.disabled = true;
+        saveBtnLabel.textContent = id ? 'Updating...' : 'Saving...';
+
+        let imagePath = null;
+        const file = imageFileInput.files[0];
+
+        // ✅ FIXED: UPLOAD FOR BOTH NEW & EDIT
+        if (file) {
+            const fileName = `${Date.now()}-${file.name}`;
+            const { data: uploadData, error: uploadError } = await supabaseClient.storage
+                .from('product_images')
+                .upload(fileName, file, { upsert: true });
+                
+            if (uploadError) {
+                showMessage(formMsg, 'error', 'Image upload failed: ' + uploadError.message);
+                saveBtn.disabled = false;
+                saveBtnLabel.textContent = 'Save product';
+                return;
+            }
+            imagePath = uploadData.path;
+        }
+
+        const productData = { name, price, colors, description, image_path: imagePath };
+
+        let error;
+        if (id) {
+            // UPDATE
+            ({ error } = await supabaseClient.from('adminproduct').update(productData).eq('id', id));
+        } else {
+            // INSERT
+            ({ error } = await supabaseClient.from('adminproduct').insert([productData]));
+        }
+
+        if (error) {
+            showMessage(formMsg, 'error', error.message);
+        } else {
+            showMessage(formMsg, 'success', id ? '✅ Product updated!' : '✅ Product added!');
+            productForm.reset();
+            fieldId.value = '';
+            imageFileInput.value = '';
+            previewImg.style.display = 'none';
+            colorInputs.forEach(cb => cb.checked = false);
+            updateColors();
+            saveBtnLabel.textContent = 'Save product';
+            await loadProducts();
+        }
+        saveBtn.disabled = false;
+    });
+
+    await loadProducts();
+});
+</script>
+
+
+
+    
+</body>
+
+</html>
